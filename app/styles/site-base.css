@@ -1,0 +1,16 @@
+/*
+ * 공통 base.css 덮어쓰기 — 이 사이트 전용.
+ *
+ * 공통 base.css는 업무 시스템(앱 셸 안에서 내부 영역만 스크롤)을 기준으로
+ * `html, body { height: 100% }`, `body { overflow: hidden }`을 건다. 포트폴리오는
+ * 문서 전체가 스크롤되어야 하므로(홈 슬라이드가 창 스크롤로 움직인다) 여기서 되돌린다.
+ *
+ * `@layer base` 없이 평범한 규칙으로 둔다 — 이 파일은 `@tailwind base`가 없는 별도
+ * 모듈로 처리되므로 `@layer`를 쓰면 v3가 오류를 낸다. 요소 셀렉터라 유틸리티 클래스보다
+ * 우선순위가 낮아 `h-full` 같은 클래스는 그대로 이긴다.
+ */
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}

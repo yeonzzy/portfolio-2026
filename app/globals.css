@@ -1,0 +1,25 @@
+/*
+ * Tailwind v3 엔트리. (사내 플랫폼 앱의 `src/index.css`와 같은 순서)
+ *
+ * 공통 토큰·레이어는 `tailwind/styles/`에 있고, 이 파일은 순서만 정한다.
+ *   1) 폰트
+ *   2) 공통 토큰(tokens.css) → 이 사이트 토큰(덮어쓰기·추가)
+ *   3) 공통 유틸리티(scrollbar)
+ *   4) 공통 base.css — `@tailwind` 3-directive · RGB 채널 미러 · `@layer base`
+ *   5) 이 사이트 base 덮어쓰기(site-base.css)
+ * `utilities/animations.css`는 유틸리티보다 뒤에 와야 해서 `app/layout.tsx`에서 따로 import한다.
+ */
+@import 'pretendard/dist/web/static/Pretendard-Regular.css';
+@import 'pretendard/dist/web/static/Pretendard-Medium.css';
+@import 'pretendard/dist/web/static/Pretendard-SemiBold.css';
+@import 'pretendard/dist/web/static/Pretendard-Bold.css';
+
+@import '../tailwind/styles/tokens.css';
+@import './styles/tokens/site.css';
+
+@import '../tailwind/styles/utilities/scrollbar.css';
+
+@import '../tailwind/styles/base.css';
+
+/* 공통 base.css 중 업무 시스템 전용 규칙(body overflow 등)을 이 사이트에 맞게 되돌린다 */
+@import './styles/site-base.css';

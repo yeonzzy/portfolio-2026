@@ -1,0 +1,349 @@
+/*
+ * Design tokens generated from Figma Variables — "Colors" collection.
+ * Do not rename or flatten token names — they mirror the Figma variable hierarchy 1:1.
+ *
+ * Tailwind v3에서는 `@theme`이 없으므로 평범한 `:root` 블록이다. 유틸리티
+ * (`bg-brand-primary-500` 등)를 만드는 것은 `tailwind.config.js`의 `theme.colors`이며,
+ * 그쪽은 **같은 hex 값을 리터럴로** 들고 있다(opacity modifier가 hex에 대해서만
+ * 네이티브로 동작하기 때문 — config 상단 "색상 설계" 주석 참고). 즉 색 primitive는
+ * 이 파일과 config 두 곳에 있으므로 **값을 고칠 때 양쪽을 같이 고쳐야 한다.**
+ * 이 파일 쪽이 필요한 이유는 아래 그라디언트와 `utilities/scrollbar.css`가
+ * `var(--color-*)`로 참조하기 때문이다.
+ */
+
+:root {
+  /* brand/primary */
+  --color-brand-primary-100: #e7f2fd;
+  --color-brand-primary-200: #cfe5fc;
+  --color-brand-primary-300: #9eccfa;
+  --color-brand-primary-400: #4fa3f8;
+  --color-brand-primary-500: #097bed;
+  --color-brand-primary-600: #0766c5;
+  --color-brand-primary-700: #08529b;
+  --color-brand-primary-800: #08335e;
+  --color-brand-primary-900: #061f37;
+
+  /*
+   * brand/primary/dark/{100-900} — the Dark-mode counterpart scale (not a
+   * mirror of the light scale above: lightness runs the opposite direction,
+   * same shape as constant/base's own light/dark pair, since a "soft
+   * background" role needs a dark tint here while a "strong text/emphasis"
+   * role needs a light tint). /500 is intentionally identical to the light
+   * /500 above — the vivid accent used for buttons/CTAs reads fine on both
+   * light and dark surfaces, so it isn't duplicated with a different value.
+   */
+  --color-brand-primary-dark-100: #12293f;
+  --color-brand-primary-dark-200: #183d62;
+  --color-brand-primary-dark-300: #1d5287;
+  --color-brand-primary-dark-400: #1f66ad;
+  --color-brand-primary-dark-500: #097bed;
+  --color-brand-primary-dark-600: #4994df;
+  --color-brand-primary-dark-700: #78ade2;
+  --color-brand-primary-dark-800: #adcceb;
+  --color-brand-primary-dark-900: #dfebf6;
+
+  /*
+   * `--color-primary`는 여기 두지 않는다 — semantic 토큰이라 `index.css`가
+   * `rgb(var(--primary))`로 정의한다(다른 `--color-*` 별칭들과 같은 블록).
+   *
+   * 예전에는 이 자리에 `#097bed` 리터럴이 있었고, v4에서는 `@theme inline`이 뒤에서
+   * 덮어써서 실제로는 semantic 값이 나갔다. v3로 오면서 그 블록이 사라지자 이 리터럴이
+   * 그대로 나가게 됐는데, 값이 우연히 같아(브랜드 primary는 라이트/다크가 동일) 눈에는
+   * 안 띄지만 semantic 토큰과의 연결이 끊긴 상태였다 — 홈 위젯 차트 3곳이
+   * `var(--color-primary)`를 쓴다. 2026-08-14에 정리했다.
+   */
+
+  /*
+   * constant/alpha/{light,dark} — the bare constant/alpha/* (no suffix) is
+   * the "Mode (HNW)" collection's mode-aware version of this scale; it's
+   * defined in index.css instead of here since its value depends on
+   * .dark, not on a fixed Colors-collection primitive (same split as
+   * constant/black and constant/white above).
+   */
+  --color-constant-alpha-100-light: #ffffff1a;
+  --color-constant-alpha-200-light: #ffffff33;
+  --color-constant-alpha-300-light: #ffffff4d;
+  --color-constant-alpha-400-light: #ffffff66;
+  --color-constant-alpha-500-light: #ffffff80;
+  --color-constant-alpha-600-light: #ffffff99;
+  --color-constant-alpha-700-light: #ffffffb2;
+  --color-constant-alpha-800-light: #ffffffcc;
+  --color-constant-alpha-900-light: #ffffffe5;
+
+  /* constant/alpha/dark */
+  --color-constant-alpha-dark-100: #0000001a;
+  --color-constant-alpha-dark-200: #00000033;
+  --color-constant-alpha-dark-300: #0000004d;
+  --color-constant-alpha-dark-400: #00000066;
+  --color-constant-alpha-dark-500: #00000080;
+  --color-constant-alpha-dark-600: #00000099;
+  --color-constant-alpha-dark-700: #000000b2;
+  --color-constant-alpha-dark-800: #000000cc;
+  --color-constant-alpha-dark-900: #000000e5;
+
+  /*
+   * constant/base/{scale}/{light,dark} — the dark column is hue-matched to
+   * the light column (both ≈220° slate-blue) instead of a flat achromatic
+   * gray ramp, so the two modes read as the same palette family. Saturation
+   * tapers from 18% (100, darkest) down to 6% (900, near-white) mirroring
+   * the light scale's own saturation curve; /900 stops just short of pure
+   * white (same call as brand/primary/dark/900's #dfebf6) so max-emphasis
+   * text doesn't blow out against the dark background.
+   */
+  --color-constant-base-100-light: #f6f7f8;
+  --color-constant-base-100-dark: #2e3542;
+  --color-constant-base-200-light: #f2f3f5;
+  --color-constant-base-200-dark: #3c4453;
+  --color-constant-base-300-light: #e6e9ef;
+  --color-constant-base-300-dark: #4e576a;
+  --color-constant-base-400-light: #cfd3dd;
+  --color-constant-base-400-dark: #667085;
+  --color-constant-base-500-light: #b7becd;
+  --color-constant-base-500-dark: #8790a1;
+  --color-constant-base-600-light: #9ca3af;
+  --color-constant-base-600-dark: #a4aab7;
+  --color-constant-base-700-light: #949daf;
+  --color-constant-base-700-dark: #c1c5cd;
+  --color-constant-base-800-light: #6b768c;
+  --color-constant-base-800-dark: #dee0e3;
+  --color-constant-base-900-light: #1f2023;
+  --color-constant-base-900-dark: #f2f2f3;
+
+  /*
+   * constant/black, constant/white (raw, no light/dark split) — plain
+   * mode-invariant literals, distinct from the constant/black/{light,dark}
+   * and constant/white/{light,dark} pair below. They back `bg-black`/
+   * `text-black`/`bg-white`/`text-white` for spots that must render pure
+   * black/white regardless of Light/Dark mode (e.g. white text on a solid
+   * blue button, a checkmark icon that must always stay white) — do not
+   * confuse with the mode-aware `constant-black`/`constant-white` aliases
+   * described in the next comment.
+   */
+  --color-black: #212121;
+  --color-white: #ffffff;
+
+  /*
+   * constant/black/{light,dark}, constant/white/{light,dark} — the bare
+   * constant/black and constant/white (no suffix) are the "Mode (HNW)"
+   * collection's mode-aware versions of these two; they're defined in
+   * index.css instead of here since their value depends on .dark, not on
+   * a fixed Colors-collection primitive.
+   */
+  --color-constant-black-light: #212121;
+  --color-constant-black-dark: #ffffff;
+  --color-constant-white-light: #ffffff;
+  --color-constant-white-dark: #212121;
+
+  /* palette/blue */
+  --color-palette-blue-100: #cfe2ff;
+  --color-palette-blue-200: #9ec5fe;
+  --color-palette-blue-300: #6ea8fe;
+  --color-palette-blue-400: #3d8bfd;
+  --color-palette-blue-500: #0d6efd;
+  --color-palette-blue-600: #0a58ca;
+  --color-palette-blue-700: #084298;
+  --color-palette-blue-800: #052c65;
+  --color-palette-blue-900: #031633;
+
+  /* palette/cyan */
+  --color-palette-cyan-100: #cff4fc;
+  --color-palette-cyan-200: #9eeaf9;
+  --color-palette-cyan-300: #6edff6;
+  --color-palette-cyan-400: #3dd5f3;
+  --color-palette-cyan-500: #0dcaf0;
+  --color-palette-cyan-600: #0aa2c0;
+  --color-palette-cyan-700: #087990;
+  --color-palette-cyan-800: #055160;
+  --color-palette-cyan-900: #032830;
+
+  /* palette/gray */
+  --color-palette-gray-100: #f9f9f9;
+  --color-palette-gray-200: #f2f2f2;
+  --color-palette-gray-300: #e6e6e6;
+  --color-palette-gray-400: #a6a6a6;
+  --color-palette-gray-500: #6b6b6b;
+  --color-palette-gray-600: #3b3b3b;
+  --color-palette-gray-700: #303030;
+  --color-palette-gray-800: #262626;
+  --color-palette-gray-900: #000000;
+
+  /* palette/green */
+  --color-palette-green-100: #dbefdc;
+  --color-palette-green-200: #b7dfb9;
+  --color-palette-green-300: #94cf96;
+  --color-palette-green-400: #70bf73;
+  --color-palette-green-500: #4caf50;
+  --color-palette-green-600: #3d8c40;
+  --color-palette-green-700: #2e6930;
+  --color-palette-green-800: #1e4620;
+  --color-palette-green-900: #0f2310;
+
+  /* palette/indigo */
+  --color-palette-indigo-100: #e7e3ff;
+  --color-palette-indigo-200: #efc7fe;
+  --color-palette-indigo-300: #b6aafe;
+  --color-palette-indigo-400: #9e8efd;
+  --color-palette-indigo-500: #8672fd;
+  --color-palette-indigo-600: #6b5bca;
+  --color-palette-indigo-700: #504498;
+  --color-palette-indigo-800: #362e65;
+  --color-palette-indigo-900: #1b1733;
+
+  /* palette/orange */
+  --color-palette-orange-100: #fee8cc;
+  --color-palette-orange-200: #fdd199;
+  --color-palette-orange-300: #fdba66;
+  --color-palette-orange-400: #fca333;
+  --color-palette-orange-500: #fb8c00;
+  --color-palette-orange-600: #c97000;
+  --color-palette-orange-700: #975400;
+  --color-palette-orange-800: #643800;
+  --color-palette-orange-900: #321c00;
+
+  /* palette/pink */
+  --color-palette-pink-100: #f7d6e6;
+  --color-palette-pink-200: #efadce;
+  --color-palette-pink-300: #e685b5;
+  --color-palette-pink-400: #de5c9d;
+  --color-palette-pink-500: #d63384;
+  --color-palette-pink-600: #ab296a;
+  --color-palette-pink-700: #801f4f;
+  --color-palette-pink-800: #561435;
+  --color-palette-pink-900: #2b0a1a;
+
+  /* palette/purple */
+  --color-palette-purple-100: #e2d9f3;
+  --color-palette-purple-200: #c5b3e6;
+  --color-palette-purple-300: #a98eda;
+  --color-palette-purple-400: #8c68cd;
+  --color-palette-purple-500: #6f42c1;
+  --color-palette-purple-600: #59359a;
+  --color-palette-purple-700: #432874;
+  --color-palette-purple-800: #2d1a4f;
+  --color-palette-purple-900: #160d27;
+
+  /* palette/red */
+  --color-palette-red-100: #ffdcdc;
+  --color-palette-red-200: #ffbaba;
+  --color-palette-red-300: #ff9797;
+  --color-palette-red-400: #ff7575;
+  --color-palette-red-500: #ff5252;
+  --color-palette-red-600: #cc4242;
+  --color-palette-red-700: #993131;
+  --color-palette-red-800: #662121;
+  --color-palette-red-900: #331010;
+
+  /* palette/teal */
+  --color-palette-teal-100: #d2f4ea;
+  --color-palette-teal-200: #a6e9d5;
+  --color-palette-teal-300: #79dfc1;
+  --color-palette-teal-400: #4dd4ac;
+  --color-palette-teal-500: #20c997;
+  --color-palette-teal-600: #1aa179;
+  --color-palette-teal-700: #13795b;
+  --color-palette-teal-800: #0d503c;
+  --color-palette-teal-900: #06281e;
+
+  /* palette/yellow */
+  --color-palette-yellow-100: #fff3cd;
+  --color-palette-yellow-200: #ffe69c;
+  --color-palette-yellow-300: #ffda6a;
+  --color-palette-yellow-400: #ffcd39;
+  --color-palette-yellow-500: #ffc107;
+  --color-palette-yellow-600: #cc9a06;
+  --color-palette-yellow-700: #997404;
+  --color-palette-yellow-800: #664d03;
+  --color-palette-yellow-900: #332701;
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Named gradient styles (Figma Effect/Paint styles)
+ * ---------------------------------------------------------------------------
+ * 2026-08-11: 별도 파일이던 `tokens/gradients.css`를 이 파일로 합쳤다(요청).
+ * 원래는 "colors.css는 Colors Variable collection의 flat scalar 전용"이라는
+ * 이유로 분리해 뒀지만, 요청에 따라 색 관련 토큰을 한 파일로 모은다.
+ *
+ * **위 `@theme`이 아니라 별도 `:root` 블록인 것이 중요하다.** 이 값들은
+ * Tailwind 유틸리티를 만들 대상이 아니고(`--gradient-*`는 Tailwind theme
+ * namespace가 아니다), 소비처가 JSON/TSX의 **문자열**(`"var(--gradient-theme-default)"`)
+ * 이라 Tailwind가 사용처를 정적으로 볼 수 없다. `@theme` 안에 넣으면 미사용으로
+ * 판단해 변수가 출력에서 빠질 수 있고, 그러면 `background-image` 선언이
+ * 무효화되어 **에러 없이 그라디언트만 사라진다**(2026-07-13에 실제로 겪은
+ * 실패 모드 — `widgets/header/README.md` 변경 이력 참고). 그래서 `:root`를 유지한다.
+ *
+ * 이름은 Figma style 이름을 따르되 기본 테마만 예외로 철자를 바로잡았다
+ * (Figma 쪽은 "defult" 오타 → 여기서는 `--gradient-theme-default`, 2026-08-11 요청).
+ * **다시 "defult"로 되돌리지 말 것.**
+ * Source: 설정 > 테마 설정 (node 1853:39627), "SettingThemaCard"/"ThemaGradient".
+ * 값은 raw hex가 아니라 위 `@theme`의 색 primitive를 조합해 만든다 — primitive가
+ * 바뀌면 stop도 함께 따라간다.
+ * 2026-07-15: `--gradient-theme-default` 값을 요청받은 그대로 갱신
+ * (yellow-100 -> brand-primary-300 -> pink-100, 104deg) — 이전 값(base-100 ->
+ * brand-primary-400)에서 교체.
+ * 2026-07-15: "테마 관리"(node 1864:114888) 카드 미리보기용 계절/이벤트/자연
+ * 테마 7종 추가. 봄/여름/가을/겨울/크리스마스는 Figma가 실제로 내려준 색상
+ * stop을 그대로 옮겼고, 할로윈/바다는 API 응답 용량 제한으로 정확한 stop을
+ * 받지 못해 각 테마 설명 문구("주황/보라의 할로윈", "시안/틸/딥블루 톤의
+ * 바다")에 맞춰 기존 팔레트 토큰으로 추정 구성했다 — 실제 값 확인 시 교체 필요.
+ */
+
+:root {
+  --gradient-theme-default: linear-gradient(
+    104deg,
+    var(--color-palette-yellow-100) 0.6%,
+    var(--color-brand-primary-300) 50.3%,
+    var(--color-palette-pink-100) 100%
+  );
+  --gradient-space: linear-gradient(
+    104.08deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-blue-200) 25.45%,
+    var(--color-palette-purple-500) 75.15%,
+    var(--color-palette-blue-800) 100%
+  );
+  --gradient-spring: linear-gradient(
+    122.24deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-pink-300) 100%
+  );
+  --gradient-summer: linear-gradient(
+    123.19deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-green-200) 50.3%,
+    var(--color-palette-cyan-500) 100%
+  );
+  --gradient-autumn: linear-gradient(
+    123.19deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-yellow-300) 50.3%,
+    var(--color-palette-orange-500) 100%
+  );
+  --gradient-winter: linear-gradient(
+    122.95deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-cyan-200) 50.3%,
+    var(--color-palette-gray-400) 100%
+  );
+  --gradient-christmas: linear-gradient(
+    122.95deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-red-500) 50.3%,
+    var(--color-palette-green-500) 100%
+  );
+  /* 추정값 — 위 파일 상단 주석 참고 */
+  --gradient-halloween: linear-gradient(
+    123deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-orange-500) 50.3%,
+    var(--color-palette-purple-500) 100%
+  );
+  /* 추정값 — 위 파일 상단 주석 참고 */
+  --gradient-ocean: linear-gradient(
+    123deg,
+    var(--color-constant-base-100-light) 0.6%,
+    var(--color-palette-cyan-500) 33%,
+    var(--color-palette-teal-500) 66%,
+    var(--color-brand-primary-700) 100%
+  );
+}

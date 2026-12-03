@@ -1,0 +1,56 @@
+/*
+ * Global scrollbar styling: no up/down arrow buttons, transparent track,
+ * thumb = constant-base-500-light (no separate hover/active shade), 8px
+ * thick — about half the browser default (15px on Windows). The
+ * `*::-webkit-scrollbar` rule below
+ * is load-bearing, not decorative — Blink/WebKit only switches an element
+ * from native OS scrollbar rendering to custom-drawn scrollbars once
+ * `::-webkit-scrollbar` itself has *any* declaration; without it,
+ * `::-webkit-scrollbar-button`/`-track`/`-thumb` never engage and the native
+ * scrollbar (arrows included) keeps showing regardless of what those
+ * sub-rules say. `width` sets the vertical bar's thickness and `height` the
+ * horizontal bar's.
+ * `:hover`/`:active` are pinned to the same color as the base state — Blink
+ * darkens `::-webkit-scrollbar-thumb` on hover/drag by default even with a
+ * custom `background-color` set, so without these the thumb would still
+ * visibly shift color on hover despite no hover style being written here.
+ *
+ * The standard `scrollbar-color` is applied **only where `::-webkit-scrollbar`
+ * is unsupported** (Firefox). Chrome/Edge 121+ support both, and when an
+ * element has `scrollbar-color` (or `scrollbar-width`) they ignore every
+ * `::-webkit-scrollbar-*` rule and draw the standard scrollbar instead — on
+ * Windows that brings the up/down arrows back. Setting it unconditionally on
+ * `*` (as this file used to) silently disabled all the webkit rules below in
+ * current Chromium. Firefox has no arrows to hide, so the standard property
+ * alone gives it the same look (`scrollbar-width: thin` is its closest
+ * match to the 8px bar).
+ */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: rgb(var(--constant-base-500)) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background-color: rgb(var(--constant-base-500));
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}

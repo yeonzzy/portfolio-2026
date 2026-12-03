@@ -1,0 +1,60 @@
+/*
+ * Design tokens generated from Figma Variables — "Typography" collection.
+ * Do not rename or flatten token names — they mirror the Figma variable hierarchy 1:1.
+ * Values are expressed in rem (base 16px) instead of the raw Figma px values.
+ *
+ * Tailwind v3에서는 `@theme`이 없으므로 평범한 `:root` 블록이다. 이 파일이 값의
+ * **단일 소스**이고, `tailwind.config.js`는 유틸리티 이름만 정의한 뒤 값은
+ * `var(--text-14)`처럼 여기를 참조한다 — 값을 두 곳에 복제하지 않기 위해서다.
+ * (색상만 예외적으로 config가 hex를 직접 들고 있다. 이유는 config 상단 주석 참고.)
+ */
+
+:root {
+  /* typography/font-family */
+  --font-pretendard: 'Pretendard', sans-serif;
+
+  /* typography/font-size (base 16px) */
+  --text-11: 0.6875rem;
+  --text-12: 0.75rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-20: 1.25rem;
+  --text-22: 1.375rem;
+  --text-24: 1.5rem;
+  --text-26: 1.625rem;
+  --text-28: 1.75rem;
+  --text-30: 1.875rem;
+  --text-32: 2rem;
+  --text-34: 2.125rem;
+  --text-36: 2.25rem;
+  --text-38: 2.375rem;
+
+  /* typography/font-weight */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* typography/line-height (base 16px) */
+  --leading-17: 1.0625rem;
+  --leading-18: 1.125rem;
+  --leading-21: 1.3125rem;
+  --leading-24: 1.5rem;
+  --leading-27: 1.6875rem;
+  --leading-30: 1.875rem;
+  --leading-33: 2.0625rem;
+  --leading-36: 2.25rem;
+  --leading-39: 2.4375rem;
+  --leading-42: 2.625rem;
+  --leading-45: 2.8125rem;
+  --leading-48: 3rem;
+  --leading-51: 3.1875rem;
+  --leading-54: 3.375rem;
+  --leading-57: 3.5625rem;
+
+  /* typography/letter-spacing (base 16px) */
+  --tracking-0: 0rem;
+  --tracking-n32: -0.02rem;
+  --tracking-n48: -0.03rem;
+}
