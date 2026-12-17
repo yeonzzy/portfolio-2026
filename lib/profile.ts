@@ -59,7 +59,7 @@ export const careers: Career[] = [
         tags: ["기획", "Design", "반응형", "결재"],
       },
       {
-        title: "글로벌 고객 안전 주행 데이터 체계 구축",
+        title: "자율주행 차량 사고 데이터 체계 구축",
         start: "2024.10",
         end: "2025.04",
         tags: ["반응형", "결재"],

@@ -23,7 +23,7 @@ export const metadata: Metadata = { title: "About" };
 const intro = [
   "안녕하세요. 사용자의 Pain Point에 공감하고, 복잡한 업무 흐름을 직관적인 화면으로 풀어내는 6년 차 UI/UX 디자이너 김연지입니다.",
   "Figma Variables와 JSON 데이터를 연동한 디자인 시스템을 구축해 디자인과 개발 사이의 커뮤니케이션을 개선했고, React, Next.js, Vue 등 다양한 프레임워크 기반 프로젝트에서 UI/UX 설계부터 퍼블리싱, 프론트엔드 개발까지 폭넓게 경험했습니다. 화면이 실제로 어떻게 구현되는지 이해한 상태에서 설계하는 것이 저의 강점입니다.",
-  "국내 완성차 OEM 프로젝트에서는 백엔드 로직 구현까지 참여하며, 단순히 화면을 그리는 것을 넘어 서비스 전반의 구조와 기술적 흐름을 이해하는 시야를 쌓았습니다.",
+  "여러 프로젝트를 경험하면서 백엔드 로직 구현까지 참여하며, 단순히 화면을 그리는 것을 넘어 서비스 전반의 구조와 기술적 흐름을 이해하는 시야를 쌓았습니다.",
   "디자인과 개발의 경계를 유연하게 넘나들며, 사용자에게는 배려 깊은 경험을, 동료에게는 신뢰할 수 있는 협업을 제공하는 UI/UX 디자이너로 성장하고 있습니다.",
 ];
 
@@ -78,8 +78,9 @@ function HistorySection({
 
 export default function AboutPage() {
   return (
+    // data-nav-label: 헤더 섹션 탭에 나오는 이름 (SiteHeader가 찾아 목록을 만든다)
     <PageContainer narrow className="space-y-48">
-      <section>
+      <section data-nav-label="About">
         <h1 className="font-heading-6">About</h1>
         <div className="mt-24 space-y-16 font-body-lg-regular text-constant-base-800">
           {intro.map((paragraph) => (
@@ -88,14 +89,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section>
+      <section data-nav-label="스킬">
         <h2 className="font-body-2xl-bold">스킬</h2>
         <div className="mt-16">
           <SkillGroupList groups={skillGroups} />
         </div>
       </section>
 
-      <section>
+      <section data-nav-label="경력">
         <h2 className="font-body-2xl-bold">경력</h2>
         {latestFirst(careers).map((career) => (
           <div key={career.company} className="mt-16">
@@ -128,10 +129,13 @@ export default function AboutPage() {
         ))}
       </section>
 
-      <HistorySection title="학력" items={educations} />
-      <HistorySection title="인턴" items={internships} />
-      <HistorySection title="교육" items={trainings} />
-      <HistorySection title="자격·어학" items={certificates} dateOnly />
+      {/* 학력~자격은 탭 하나로 묶는다 */}
+      <div data-nav-label="학력·인턴·교육·자격" className="space-y-48">
+        <HistorySection title="학력" items={educations} />
+        <HistorySection title="인턴" items={internships} />
+        <HistorySection title="교육" items={trainings} />
+        <HistorySection title="자격 · 어학" items={certificates} dateOnly />
+      </div>
     </PageContainer>
   );
 }

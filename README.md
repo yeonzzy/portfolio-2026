@@ -35,7 +35,7 @@ tailwind/              사내 공통 Tailwind preset 복사본 (테마·플러�
 tailwind.config.js     preset 적용 + 사이트 전용 값(theme.extend)
 postcss.config.js      tailwindcss + autoprefixer
 content/
-  projects/*.mdx       프로젝트 본문 (요약·문제·설계 과정·결과)
+  projects/*.mdx       프로젝트 본문 (요약 · 결과 · 문제 및 설계 과정)
   images/              대외비 성격 이미지 (public/에 두지 않음)
 lib/
   projects.ts          프로젝트 목록·메타데이터

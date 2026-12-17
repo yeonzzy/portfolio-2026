@@ -23,3 +23,6 @@
 
 /* 공통 base.css 중 업무 시스템 전용 규칙(body overflow 등)을 이 사이트에 맞게 되돌린다 */
 @import './styles/site-base.css';
+
+/* 홈 첫 진입 인트로(로더·헤더 숨김) */
+@import './styles/home-intro.css';

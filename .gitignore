@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 홈 슬라이드 이미지 원본(수십 MB). 사이트에는 public/home의 최적화본만 쓴다
+/assets-src/

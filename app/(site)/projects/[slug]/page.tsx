@@ -25,12 +25,15 @@ export default async function ProjectPage({ params }: Props) {
   const { default: Content } = await import(`@/content/projects/${slug}.mdx`);
 
   return (
+    // 섹션 탭(요약/결과/…)은 SiteHeader 안에 들어 있다
     <PageContainer narrow>
       <article>
         <h1 className="whitespace-pre-line font-heading-6">{project.title}</h1>
-        <div className="mt-24">
-          <ConfidentialNotice />
-        </div>
+        {!project.hideConfidentialNotice && (
+          <div className="mt-24">
+            <ConfidentialNotice />
+          </div>
+        )}
         <Content />
       </article>
     </PageContainer>

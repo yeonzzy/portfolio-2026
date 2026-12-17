@@ -1,0 +1,37 @@
+/*
+ * 홈 첫 진입 인트로 (components/home/HomeSlider.tsx)
+ *
+ * - 인트로가 끝나기 전(data-intro가 pending·playing)에는 헤더를 숨겼다가 끝나면 서서히 보인다.
+ *   :has()로 걸어 두어 서버 HTML이 처음 그려질 때부터 적용된다(깜빡임 없음).
+ * - 로더 눈금은 서버 HTML이 그려지자마자 차례로 자라난다(자바스크립트 준비 전에도 로딩처럼 보이게).
+ *   모바일 목록의 하단 눈금도 같은 애니메이션(home-loader-tick)을 쓴다.
+ * - 움직임 줄이기 설정이면 인트로를 건너뛰므로 로더·헤더 숨김도 걸지 않는다.
+ */
+/* 모바일(md 미만)은 인트로 없는 세로 목록(HomeMobileList)이라 헤더를 숨기지 않는다 */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  body:has([data-intro='pending']) header,
+  body:has([data-intro='playing']) header {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .home-loader-tick {
+    transform-origin: bottom;
+    animation: home-loader-tick 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-loader {
+    display: none;
+  }
+}
+
+@keyframes home-loader-tick {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
