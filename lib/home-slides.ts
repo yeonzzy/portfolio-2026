@@ -1,4 +1,5 @@
 // 홈 첫 화면 가로 슬라이드 구성 (PORTFOLIO_PLAN.md "홈 첫 화면" 참고)
+import { asset } from "./asset";
 import { projects } from "./projects";
 
 export type HomeSlide = {
@@ -53,7 +54,7 @@ const ordered = [
 export const homeSlides: HomeSlide[] = ordered.map((slide, i) => ({
   no: pad(i + 1),
   ...slide,
-  image: slideImages[slide.href],
+  image: slideImages[slide.href] ? asset(slideImages[slide.href]) : undefined,
   imageIsLight: lightImageHrefs.has(slide.href),
   imageAlignTop: topAlignedImageHrefs.has(slide.href),
 }));

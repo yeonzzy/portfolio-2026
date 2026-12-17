@@ -28,7 +28,8 @@ type Item = { id: string; label: string };
 type Elements = Map<string, HTMLElement>;
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  // trailingSlash 설정 때문에 경로 끝에 /가 붙어 올 수 있어 떼고 비교한다
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const hasTabs = pathname.startsWith("/projects/") || pathname === "/about";
   const { items, activeId, go } = useSectionTabs(pathname, hasTabs);
 

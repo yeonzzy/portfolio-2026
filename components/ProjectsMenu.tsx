@@ -16,7 +16,8 @@ import { projects } from "@/lib/projects";
 export function ProjectsMenu() {
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const pathname = usePathname();
+  // trailingSlash 설정 때문에 경로 끝에 /가 붙어 올 수 있어 떼고 비교한다
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   // 메뉴를 연 페이지 경로. 지금 경로와 같을 때만 열린 것으로 보므로, 페이지가 바뀌면 저절로 닫힌다.
   // (경로가 바뀔 때 effect에서 닫으면 렌더가 한 번 더 일어나 린트 규칙에 걸린다)
   const [openedOn, setOpenedOn] = useState<string | null>(null);

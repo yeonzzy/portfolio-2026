@@ -1,6 +1,6 @@
 # 김연지 포트폴리오
 
-Next.js 16 (App Router) + TypeScript + Tailwind CSS v3(사내 디자인 시스템 preset) + MDX. 작업 기준 문서는 `PORTFOLIO_PLAN.md`입니다.
+Next.js 16 (App Router) + TypeScript + Tailwind CSS v3 + MDX. 작업 기준 문서는 `PORTFOLIO_PLAN.md`입니다.
 
 ## 실행
 
@@ -12,6 +12,19 @@ npm run dev
 > ⚠️ 프로젝트 경로에 한글(`김연지`)이 있으면 Next.js 네이티브 컴파일러(SWC)가 크래시합니다.
 > 그래서 이 프로젝트는 영문 경로 `C:\dev\portfolio`에 둡니다.
 
+## 배포 (GitHub Pages)
+
+- `main`에 푸시하면 `.github/workflows/deploy.yml`이 빌드해서 `https://<계정>.github.io/<저장소>/`에 올린다.
+- 처음 한 번: 저장소 Settings → Pages → Source를 **GitHub Actions**로 바꾼다.
+- 정적 파일(`out/`)로 내보내므로 서버 기능(로그인, 미들웨어, 이미지 최적화)은 쓸 수 없다.
+- 하위 경로(`/<저장소>`)는 환경변수 `NEXT_PUBLIC_BASE_PATH`로 준다. 로컬에서 같은 모습으로 확인하려면:
+
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH = "/portfolio-2026"; npm run build   # out/ 생성
+```
+
+- `public/`의 파일을 `<img>`, `<video>`에 쓸 때는 `lib/asset.ts`의 `asset("/경로")`를 거친다.
+
 ## 구조
 
 ```
@@ -22,7 +35,6 @@ app/
     about/             소개·경력·스킬·서브 프로젝트
   globals.css          Tailwind 엔트리 (폰트 → 공통 토큰 → 사이트 토큰 → base 순서)
   styles/tokens/site.css  이 사이트 전용 토큰 (공통 토큰 덮어쓰기·추가)
-tailwind/              사내 공통 Tailwind preset 복사본 (테마·플러그인·토큰 CSS)
 tailwind.config.js     preset 적용 + 사이트 전용 값(theme.extend)
 postcss.config.js      tailwindcss + autoprefixer
 content/
@@ -30,12 +42,10 @@ content/
   images/              대외비 성격 이미지 (public/에 두지 않음)
 lib/
   projects.ts          프로젝트 목록·메타데이터
-  auth.ts              인증 쿠키 로직
-proxy.ts               비밀번호 보호 (Next 16에서 middleware.ts → proxy.ts로 이름 변경)
 mdx-components.tsx     MDX 요소 스타일
 ```
 
-## Tailwind 사용 규칙 (사내 preset 기준)
+## Tailwind 사용 규칙
 
 - spacing은 px 단위: `p-16` = 16px, `gap-24` = 24px
 - 색은 semantic 토큰 사용: `bg-primary`, `text-muted-foreground`, `border-border` 등 (Tailwind 기본 팔레트 `bg-blue-500` 등은 없음)

@@ -1,8 +1,9 @@
 /*
  * 05 회사 홈페이지 리뉴얼 : 실제 화면 캡처. 대외 공개 사이트라 CLAUDE.md 예외 규칙으로 실제 캡처를 쓴다.
- * 이미지는 public/projects/ 아래에 두고, 프록시(proxy.ts)의 비밀번호 보호를 같이 받는다.
+ * 이미지는 public/projects/ 아래에 둔다. 경로는 asset()을 거쳐 배포 하위 경로(basePath)를 붙인다.
  */
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 export function SiteCapture({
   src,
@@ -22,7 +23,7 @@ export function SiteCapture({
   return (
     <figure className={`my-24 ${className}`}>
       <Image
-        src={src}
+        src={asset(src)}
         alt={alt}
         width={width}
         height={height}
