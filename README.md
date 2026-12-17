@@ -9,14 +9,6 @@ npm install
 npm run dev
 ```
 
-제작 기간에는 비밀번호 없이 열립니다. 포트폴리오가 완성되면 비밀번호를 설정합니다:
-
-```powershell
-Copy-Item .env.example .env.local   # PORTFOLIO_PASSWORD 값 입력 후 dev 서버 재시작
-```
-
-배포(Vercel)에서는 `PORTFOLIO_PASSWORD`를 설정하지 않으면 사이트가 잠긴 채로 열리지 않습니다.
-
 > ⚠️ 프로젝트 경로에 한글(`김연지`)이 있으면 Next.js 네이티브 컴파일러(SWC)가 크래시합니다.
 > 그래서 이 프로젝트는 영문 경로 `C:\dev\portfolio`에 둡니다.
 
@@ -24,11 +16,10 @@ Copy-Item .env.example .env.local   # PORTFOLIO_PASSWORD 값 입력 후 dev 서�
 
 ```
 app/
-  (site)/              로그인 후 화면 (헤더 포함 레이아웃)
+  (site)/              사이트 화면 (헤더 포함 레이아웃)
     page.tsx           홈: 한 줄 소개 + 프로젝트 카드
     projects/[slug]/   프로젝트 상세 (MDX 본문)
     about/             소개·경력·스킬·서브 프로젝트
-  login/               비밀번호 입력 화면 + Server Action
   globals.css          Tailwind 엔트리 (폰트 → 공통 토큰 → 사이트 토큰 → base 순서)
   styles/tokens/site.css  이 사이트 전용 토큰 (공통 토큰 덮어쓰기·추가)
 tailwind/              사내 공통 Tailwind preset 복사본 (테마·플러그인·토큰 CSS)
@@ -53,6 +44,5 @@ mdx-components.tsx     MDX 요소 스타일
 
 ## 보안
 
-- 비밀번호는 환경변수 `PORTFOLIO_PASSWORD`로만 관리 (Vercel 프로젝트 설정에도 등록)
-- 쿠키에는 비밀번호 원문이 아닌 해시값 저장
+- 로그인(비밀번호) 기능은 없다. 누구나 열 수 있으므로 대외비 자료를 넣지 않는다
 - 모든 페이지 `noindex, nofollow` 메타 + `X-Robots-Tag` 헤더 + `robots.txt` 전체 차단
