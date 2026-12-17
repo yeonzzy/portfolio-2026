@@ -44,7 +44,7 @@ export function ProjectsMenu() {
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative flex items-center">
+    <div ref={rootRef} className="relative flex items-center ">
       {/* 글자와 화살표가 하나의 버튼이라 hover·클릭이 같이 움직인다 */}
       <button
         ref={buttonRef}
@@ -53,7 +53,7 @@ export function ProjectsMenu() {
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls="projects-menu"
-        className={`flex items-center gap-4 hover:text-foreground ${open ? "text-foreground" : ""}`}
+        className={`flex cursor-pointer items-center gap-4 hover:text-foreground ${open ? "text-foreground" : ""}`}
       >
         Projects
         <ChevronDown
