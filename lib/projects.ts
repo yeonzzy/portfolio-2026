@@ -28,7 +28,7 @@ export const projects: Project[] = [
   },
   {
     slug: "design-system",
-    title: "사내 디자인 시스템\n표준 디자인 개발 방법론",
+    title: "사내 표준 디자인 시스템 개발 방법론",
     category: "DESIGN SYSTEM",
     summary:
       "Figma Variables → JSON 토큰 → 코드, 컴포넌트 · 가이드라인과 핸드오프 기준",

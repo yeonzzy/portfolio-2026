@@ -17,6 +17,7 @@ export const tagColors: Record<string, BadgeColor> = {
 export type CareerProject = Period & {
   title: string;
   tags?: string[]; // 제목 오른쪽 badge로 표시하는 짧은 태그
+  slug?: string; // 있으면 제목 옆 아이콘이 /projects/[slug] 상세로 연결된다
 };
 
 export type Career = Period & {
@@ -60,6 +61,7 @@ export const careers: Career[] = [
       },
       {
         title: "자율주행 차량 사고 데이터 체계 구축",
+        slug: "driving-data",
         start: "2024.10",
         end: "2025.04",
         tags: ["반응형", "결재"],
@@ -72,18 +74,21 @@ export const careers: Career[] = [
       },
       {
         title: "2026년 사내 홈페이지 리뉴얼",
+        slug: "company-homepage",
         start: "2026.01",
         end: "2026.04",
         tags: ["기획", "Design", "반응형"],
       },
       {
         title: "프로젝트 관리 시스템 구축",
+        slug: "project-management",
         start: "2026.05",
         end: "2026.10",
         tags: ["반응형", "결재"],
       },
       {
         title: "사내 표준 디자인 개발 방법론 구축",
+        slug: "design-system",
         start: "2026.11",
         tags: ["Design Token", "JSON"],
       },

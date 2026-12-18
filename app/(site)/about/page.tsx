@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LuLink2 } from "react-icons/lu"; // Lucide link-horizontal(구 이름 link-2)과 같은 아이콘
 import { PageContainer } from "@/components/PageContainer";
 import { SkillGroupList } from "@/components/skill";
 import { Badge } from "@/components/ui/badge";
@@ -110,7 +112,17 @@ export default function AboutPage() {
               {latestFirst(career.projects).map((project) => (
                 <HistoryRow key={project.title} period={formatPeriod(project)}>
                   <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-                    <span className="font-body-lg-medium">{project.title}</span>
+                    {project.slug ? (
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="inline-flex items-center gap-4 font-body-lg-medium hover:underline hover:underline-offset-4"
+                      >
+                        <LuLink2 aria-hidden className="size-16 shrink-0 text-constant-black" />
+                        {project.title}
+                      </Link>
+                    ) : (
+                      <span className="font-body-lg-medium">{project.title}</span>
+                    )}
                     {project.tags?.map((tag) => (
                       <Badge
                         key={tag}
