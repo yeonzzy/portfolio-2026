@@ -13,7 +13,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "driving-data",
-    title: "자율주행 차량 사고 데이터 체계 구축",
+    title: "글로벌 고객 안전 주행 데이터 체계 구축",
     category: "DATA VISUALIZATION",
     summary: "복잡한 제어기 데이터의 정보구조화와 시각화",
     skills: ["정보구조", "데이터 시각화", "진단 SW"],
